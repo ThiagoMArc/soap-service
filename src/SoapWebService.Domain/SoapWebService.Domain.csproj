@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>SoapWebService.Domain</RootNamespace>
+  </PropertyGroup>
+
+  <!--
+    Domain não possui dependências externas intencionalmente.
+    Regra: Camada de domínio é isolada — nenhum pacote de infra aqui.
+    Isso garante que regras de negócio não dependam de tecnologia.
+  -->
+
+</Project>

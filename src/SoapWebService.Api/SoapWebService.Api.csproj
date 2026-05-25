@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>SoapWebService.Api</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- CoreWCF: Suporte a SOAP em .NET moderno -->
+    <PackageReference Include="CoreWCF.Http" Version="1.5.2" />
+    <PackageReference Include="CoreWCF.Primitives" Version="1.5.2" />
+
+    <!-- Logging estruturado -->
+    <PackageReference Include="Serilog.AspNetCore" Version="8.0.3" />
+    <PackageReference Include="Serilog.Sinks.Console" Version="6.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      Api referencia Application e Infrastructure.
+      Application: para registrar Use Cases via AddApplication()
+      Infrastructure: para registrar repositórios/banco via AddInfrastructure()
+      Api NÃO conhece EF Core ou Npgsql diretamente — isso é responsabilidade da Infrastructure.
+    -->
+    <ProjectReference Include="..\SoapWebService.Application\SoapWebService.Application.csproj" />
+    <ProjectReference Include="..\SoapWebService.Infrastructure\SoapWebService.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

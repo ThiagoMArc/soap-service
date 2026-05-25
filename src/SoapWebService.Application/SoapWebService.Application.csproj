@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>SoapWebService.Application</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!--
+      Apenas abstrações de logging — sem implementação concreta.
+      Application depende de interfaces (ILogger), não de implementações.
+      A implementação concreta é registrada pela camada Api via Serilog.
+    -->
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="9.*" />
+
+    <!-- FluentValidation: validações expressivas e testáveis -->
+    <PackageReference Include="FluentValidation" Version="11.*" />
+    <!--
+      DependencyInjectionExtensions: permite registrar todos os validators
+      automaticamente via AddValidatorsFromAssembly()
+    -->
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="11.*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SoapWebService.Domain\SoapWebService.Domain.csproj" />
+  </ItemGroup>
+
+</Project>
